@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Maklumat Asas Aplikasi -->
+    <key>CFBundleDevelopmentRegion</key>
+    <string>ms</string>
+    <key>CFBundleDisplayName</key>
+    <string>HybridMusic</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+
+    <!-- Sokongan iOS Minimum -->
+    <key>MinimumOSVersion</key>
+    <string>17.0</string>
+    <key>DTPlatformVersion</key>
+    <string>17.0</string>
+
+    <!-- Orientasi Peranti (iPhone 11 Pro Max - Potrait sahaja) -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+
+    <!-- Keizinan Akses Library Muzik (WAJIB untuk MPMediaQuery) -->
+    <key>NSAppleMusicUsageDescription</key>
+    <string>Aplikasi ini memerlukan akses ke library muzik anda untuk memainkan lagu-lagu tempatan dan mencipta senarai main.</string>
+
+    <!-- Mod Latar Belakang Audio (WAJIB untuk pemutaran latar belakang) -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>audio</string>
+    </array>
+
+    <!-- Keizinan Rangka (untuk streaming) -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+        <key>NSExceptionDomains</key>
+        <dict>
+            <key>devstreaming-cdn.apple.com</key>
+            <dict>
+                <key>NSExceptionAllowsInsecureHTTPLoads</key>
+                <true/>
+            </dict>
+        </dict>
+    </dict>
+
+    <!-- Tampilan Launch Screen -->
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string>LaunchScreenBackground</string>
+        <key>UIImageName</key>
+        <string>AppIcon</string>
+    </dict>
+
+    <!-- Ikon Aplikasi -->
+    <key>CFBundleIcons</key>
+    <dict>
+        <key>CFBundlePrimaryIcon</key>
+        <dict>
+            <key>CFBundleIconFiles</key>
+            <array>
+                <string>AppIcon</string>
+            </array>
+            <key>UIPrerenderedIcon</key>
+            <false/>
+        </dict>
+    </dict>
+
+    <!-- Sokongan Fail Dokumen (untuk import fail muzik) -->
+    <key>UISupportsDocumentBrowser</key>
+    <false/>
+    <key>LSSupportsOpeningDocumentsInPlace</key>
+    <true/>
+
+    <!-- Jenis Fail yang Disokong (Import) -->
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Fail Audio</string>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>LSHandlerRank</key>
+            <string>Alternate</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>public.mp3</string>
+                <string>public.mpeg-4-audio</string>
+                <string>com.apple.coreaudio-format</string>
+                <string>public.aiff-audio</string>
+                <string>public.wav</string>
+                <string>public.flac</string>
+            </array>
+        </dict>
+    </array>
+
+    <!-- Jenis UTI Eksport (Senarai Main) -->
+    <key>UTExportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>com.hybridmusicapp.playlist</key>
+            <key>UTTypeDescription</key>
+            <string>Senarai Main HybridMusic</string>
+            <key>UTTypeConformsTo</key>
+            <array>
+                <string>public.json</string>
+            </array>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array>
+                    <string>hmmplaylist</string>
+                </array>
+                <key>public.mime-type</key>
+                <string>application/json</string>
+            </dict>
+        </dict>
+    </array>
+
+    <!-- Kapasiti Skrin (iPhone 11 Pro Max - 2688 x 1242 @ 3x) -->
+    <key>UIScreenMainScale</key>
+    <string>3.0</string>
+
+    <!-- Kunci Khas Simulator -->
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+        <key>UISceneConfigurations</key>
+        <dict>
+            <key>UIWindowSceneSessionRoleApplication</key>
+            <array>
+                <dict>
+                    <key>UISceneConfigurationName</key>
+                    <string>Default Configuration</string>
+                    <key>UISceneDelegateClassName</key>
+                    <string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+                </dict>
+            </array>
+        </dict>
+    </dict>
+
+    <!-- Penghantaran Log (Debug) -->
+    <key>OS_ACTIVITY_MODE</key>
+    <string>$(inherited)</string>
+
+    <!-- Privasi Tambahan (jika diperlukan akan hadapan) -->
+    <!--
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Aplikasi ini memerlukan akses rangka tempatan untuk menyiarkan audio ke peranti AirPlay.</string>
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>Aplikasi ini memerlukan Bluetooth untuk menyambung ke peranti audio tanpa wayar.</string>
+    -->
+</dict>
+</plist>
