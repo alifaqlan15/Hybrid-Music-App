@@ -99,19 +99,19 @@ extension StreamingViewModel {
         let streaming = StreamingService()
         streaming.isAuthenticated = true
 
-        let player = MockAudioPlayerService()
+        let player = AudioPlayerService()
 
         let vm = StreamingViewModel(streamingService: streaming, audioPlayer: player)
         vm.recommendations = MockData.streamingTracks
         vm.newReleases = MockData.streamingTracks
-        vm.featuredPlaylists = MockData.streamingPlaylists
+        vm.featuredPlaylists = MockData.playlists
 
         return vm
     }
 
     static var previewUnauthenticated: StreamingViewModel {
         let streaming = StreamingService()
-        let player = MockAudioPlayerService()
+        let player = AudioPlayerService()
         return StreamingViewModel(streamingService: streaming, audioPlayer: player)
     }
 }
