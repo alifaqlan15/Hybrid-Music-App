@@ -1,0 +1,25 @@
+name: HybridMusicApp
+options:
+  bundleIdPrefix: com.aliff.hybridmusic
+targets:
+  HybridMusicApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: HybridMusicApp
+        excludes:
+          - Resources/Info.plist
+    info:
+      path: HybridMusicApp/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: HybridMusicApp
+        UILaunchScreen: {}
+        NSAppleMusicUsageDescription: "Aplikasi ini memerlukan akses ke library muzik anda untuk memainkan lagu tempatan."
+        UIBackgroundModes:
+          - audio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aliff.hybridmusicapp
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
